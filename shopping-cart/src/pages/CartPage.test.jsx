@@ -64,7 +64,8 @@ describe("CartPage", () => {
     );
 
     expect(screen.getByText("Canvas Tote")).toBeInTheDocument();
-    expect(screen.getByText("$30.00")).toBeInTheDocument();
+    const thirtyDollarElements = screen.getAllByText("$30.00");
+    expect(thirtyDollarElements).toHaveLength(2);
 
     await user.click(screen.getByLabelText("Increase quantity for Canvas Tote"));
     expect(mockUpdateQuantity).toHaveBeenCalledWith(1, 3);
